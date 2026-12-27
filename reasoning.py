@@ -4,8 +4,9 @@ import hashlib
 import json
 import sys
 import time
+
+from release_eval import ROOT, server
 from release_quality import score, suite
-from release_eval import server, ROOT
 
 BUDGET = 256
 CAP = BUDGET + 64
@@ -58,15 +59,16 @@ def run(mode, items):
     while len(rows) < len(items) and attempt < 6:
         attempt += 1
         label = f"think_{mode}_{attempt:02}"
-        with server(label, mode, 70, budget=BUDGET) as (d, m, ask, save, now):
+        with server(label, mode, 70, budget=BUDGET) as (d, m, ask, save, _now):
             d["cap"] = CAP
             save()
             for case in items[len(rows) :]:
+                deadline = time.monotonic() + 180
                 while m.samples[-1][1] > 75:
-                    if m.tripped:
+                    if m.tripped or time.monotonic() > deadline:
                         raise RuntimeError("monitor")
                     time.sleep(0.5)
-                task, i, prompt, expected, _ = case
+                task, i, prompt, _expected, _ = case
                 r = ask(prompt, CAP)
                 r.update(
                     task=task,

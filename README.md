@@ -14,6 +14,8 @@ A CUDA specialization for Q4_0 weights and Q8_1 activations in llama.cpp on SM75
 
 One fixed-order comparison across eight prompts, 1,280 generated tokens per arm. All eight decoded faster with the kernel. Three answer strings changed with no scoring changes. Original Q4_K_M scored 90/160 and had lower median short-request latency. Continuous generation reached the experiment's 84 C cutoff. Chat launchers have no temperature guard. No sustained 50 tokens/s claim.
 
+[Five-minute pacing results](THERMAL.md) show 21.33 delivered tokens/s with cooling included and 1.25 estimated GPU J/token. See [profiling and 20 numerical checks](PROFILING.md).
+
 ## Build on Windows x64
 
 1. Use Python 3.13, VS 2022 C++ Build Tools at the default path, CMake, Ninja and an NVIDIA driver supporting CUDA 12.6. Install dependencies with `python -m pip install gguf==0.17.1 pyarrow==21.0.0`.

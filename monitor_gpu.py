@@ -22,11 +22,12 @@ class Monitor:
             0, ctypes.byref(self.gpu)
         ):
             raise RuntimeError("NVML init failed")
+        self.start = time.monotonic()
         self.thread = threading.Thread(target=self.poll, daemon=True)
         self.thread.start()
 
     def poll(self):
-        start = self.start = time.monotonic()
+        start = self.start
         while not self.stop.is_set():
             temp, clock = ctypes.c_uint(), ctypes.c_uint()
             err = self.nvml.nvmlDeviceGetTemperature(self.gpu, 0, ctypes.byref(temp))

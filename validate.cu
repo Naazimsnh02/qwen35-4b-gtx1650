@@ -6,8 +6,8 @@
 #include <cmath>
 #include <cstdio>
 #define CHECK(op) do{auto err=(op);if(err!=cudaSuccess){fprintf(stderr,"%s\n",cudaGetErrorString(err));return 1;}}while(0)
-int main(){
-    constexpr int M=9216, SY=96, SO=M+16;
+static int validate(int M, int pad){
+    const int SY=80+pad, SO=M+pad;
     std::mt19937 rng(123);
     std::vector<block_q4_0> x(M*80);
     std::vector<block_q8_1> y(SY*2);
@@ -32,7 +32,11 @@ int main(){
         CHECK(cudaMemset(go,0,out.size()*sizeof(float)));
         if(n==1) qwen75<1,4><<<M/4,dim3(32,4)>>>(gx,gy,go,SY,SO);
         else qwen75_verify<4><<<M/4,dim3(32,5)>>>(gx,gy,go,SY,SO);
+        CHECK(cudaGetLastError());
         CHECK(cudaMemcpy(out.data(),go,out.size()*sizeof(float),cudaMemcpyDeviceToHost));
+        for (int j=0;j<2;j++) {
+            for (int r=(j<n?M:0);r<SO;r++) if (out[j*SO+r]!=0.f) return 4;
+        }
         double worst=0,err=0,norm=0;
         for(int j=0;j<n;j++)for(int r=0;r<M;r++){
             double ref=0;
@@ -47,7 +51,21 @@ int main(){
             if(!std::isfinite(e))return 2;
             worst=fmax(e,worst);err+=e*e;norm+=ref*ref;
         }
-        printf("cols=%d rows=%d max_abs=%.9g relative_l2=%.9g\n",n,M,worst,sqrt(err/norm));
+        printf("cols=%d rows=%d pad=%d max_abs=%.9g relative_l2=%.9g\n",n,M,pad,worst,sqrt(err/norm));
         if(worst>0.0001 || sqrt(err/norm)>1e-6)return 3;
     }
+    CHECK(cudaFree(go));
+    CHECK(cudaFree(gy));
+    CHECK(cudaFree(gx));
+    return 0;
+}
+
+int main(){
+    for (int rows : {4, 4096, 8192, 9216, 248320}) {
+        for (int pad : {0,16}) {
+            int code = validate(rows,pad);
+            if (code) return code;
+        }
+    }
+    return 0;
 }

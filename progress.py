@@ -1,8 +1,10 @@
 """Read live checkpoints. Integrate sampled device power including idle time."""
 
 import csv
+import itertools
 import json
 import statistics
+
 from release_eval import ROOT
 
 
@@ -17,16 +19,16 @@ def thermal(path):
     assert all(r["cache"] == 0 and r["task"] == i % 3 for i, r in enumerate(rows))
     n = sum(r["n"] for r in rows)
     active = sum(r["end"] - r["start"] for r in rows)
-    stats = dict(
-        status=d["status"],
-        requests=len(rows),
-        tokens=n,
-        seconds=elapsed,
-        decode_tps=(n - len(rows)) * 1000 / sum(r["ms"] for r in rows),
-        active_tps=n / active,
-        delivered_tps=n / elapsed,
-        noncompleted_seconds=elapsed - active,
-    )
+    stats = {
+        "status": d["status"],
+        "requests": len(rows),
+        "tokens": n,
+        "seconds": elapsed,
+        "decode_tps": (n - len(rows)) * 1000 / sum(r["ms"] for r in rows),
+        "active_tps": n / active,
+        "delivered_tps": n / elapsed,
+        "noncompleted_seconds": elapsed - active,
+    }
     if "stop" not in d:
         return stats
     with path.with_suffix(".csv").open() as f:
@@ -54,7 +56,7 @@ def thermal(path):
         and all(w and w > 0 for t, w, v in samples)
     ):
         joules = 0
-        for (t, p, _), (u, q, _) in zip(samples, samples[1:]):
+        for (t, p, _), (u, q, _) in itertools.pairwise(samples):
             a, b = max(start, t), min(end, u)
             if a >= b:
                 continue
@@ -95,4 +97,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

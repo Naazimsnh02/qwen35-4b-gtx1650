@@ -1,7 +1,8 @@
 """Thermally paced generation with per-device energy telemetry."""
 
-import time
 import sys
+import time
+
 from release_eval import server
 from trial import prompts
 
