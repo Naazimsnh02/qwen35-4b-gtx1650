@@ -14,3 +14,7 @@ Scope is Qwen3.5 4B on a Windows GTX 1650 laptop. GitHub is the research workspa
 | Final review | Blocked | Reproduce from clean checkout, review tradeoffs and scope with owner. Check publishing permission before submission. |
 
 See [baseline](RELEASE_EVAL.md) and [method](RELEASE_METHOD.md). Review all missing gates even if the speed target passes.
+
+## Verification log
+
+A fresh GitHub clone of c5930b8 passed the offline tests, downloaded the pinned datasets, and regenerated the direct and reasoning summaries and HTML without tracked changes. The thermal reader reproduced both paced windows and the aborted pilot. A clean CUDA rebuild and independent inference reproduction remain open. Use python progress.py for local checkpoints and inspect the results before marking any gate complete.
