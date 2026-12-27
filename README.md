@@ -16,6 +16,8 @@ One fixed-order comparison across eight prompts, 1,280 generated tokens per arm.
 
 [Five-minute pacing results](THERMAL.md) show 21.33 delivered tokens/s with cooling included and 1.25 estimated GPU J/token. See [profiling and 20 numerical checks](PROFILING.md).
 
+[Bounded thinking evaluation](REASONING.md) scored 84/130 with either dispatch on Balanced weights, versus 83/130 on Original. Four pass/fail changes separate the dispatch modes. Math and Python remain weak.
+
 ## Build on Windows x64
 
 1. Use Python 3.13, VS 2022 C++ Build Tools at the default path, CMake, Ninja and an NVIDIA driver supporting CUDA 12.6. Install dependencies with `python -m pip install gguf==0.17.1 pyarrow==21.0.0`.
