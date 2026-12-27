@@ -1,0 +1,214 @@
+{
+  "counts": {
+    "original": {
+      "arc": 52,
+      "gsm": 5,
+      "python": 3,
+      "json": 20,
+      "lookup": 10,
+      "arc_leading_label": 53,
+      "median_seconds_by_task": {
+        "arc": 0.721,
+        "gsm": 0.752,
+        "python": 0.554,
+        "json": 1.088,
+        "lookup": 6.278
+      },
+      "total": 90,
+      "median_request_s": 0.735,
+      "length_stops": 1,
+      "empty": 0
+    },
+    "balanced": {
+      "arc": 49,
+      "gsm": 5,
+      "python": 4,
+      "json": 20,
+      "lookup": 10,
+      "arc_leading_label": 51,
+      "median_seconds_by_task": {
+        "arc": 0.748,
+        "gsm": 0.816,
+        "python": 0.601,
+        "json": 0.968,
+        "lookup": 6.552
+      },
+      "total": 88,
+      "median_request_s": 0.803,
+      "length_stops": 0,
+      "empty": 0
+    },
+    "speed": {
+      "arc": 50,
+      "gsm": 3,
+      "python": 6,
+      "json": 20,
+      "lookup": 10,
+      "arc_leading_label": 53,
+      "median_seconds_by_task": {
+        "arc": 0.798,
+        "gsm": 0.784,
+        "python": 0.646,
+        "json": 1.014,
+        "lookup": 6.614
+      },
+      "total": 89,
+      "median_request_s": 0.824,
+      "length_stops": 0,
+      "empty": 0
+    },
+    "control": {
+      "arc": 49,
+      "gsm": 5,
+      "python": 4,
+      "json": 20,
+      "lookup": 10,
+      "arc_leading_label": 51,
+      "median_seconds_by_task": {
+        "arc": 0.831,
+        "gsm": 0.841,
+        "python": 0.605,
+        "json": 1.009,
+        "lookup": 6.579
+      },
+      "total": 88,
+      "median_request_s": 0.844,
+      "length_stops": 0,
+      "empty": 0
+    }
+  },
+  "paired": {
+    "original-to-balanced": {
+      "wins": [
+        "python/26"
+      ],
+      "losses": [
+        "arc/533",
+        "arc/430",
+        "arc/717"
+      ],
+      "delta_pp": -1.25,
+      "approx95_pp": [
+        -3.7,
+        1.2
+      ],
+      "same_text": 116
+    },
+    "original-to-speed": {
+      "wins": [
+        "python/20",
+        "arc/693",
+        "python/29",
+        "python/26"
+      ],
+      "losses": [
+        "gsm/418",
+        "arc/495",
+        "arc/533",
+        "gsm/585",
+        "arc/430"
+      ],
+      "delta_pp": -0.62,
+      "approx95_pp": [
+        -4.31,
+        3.06
+      ],
+      "same_text": 115
+    },
+    "control-to-balanced": {
+      "wins": [],
+      "losses": [],
+      "delta_pp": 0.0,
+      "approx95_pp": null,
+      "same_text": 157
+    }
+  },
+  "thermal": [
+    {
+      "label": "continuous_balanced",
+      "completed": false,
+      "duration": 100.35,
+      "start": 51,
+      "peak": 84,
+      "requests": 14,
+      "tokens": 5376,
+      "decode": 56.83,
+      "active": 54.33,
+      "delivered": 53.57,
+      "first3": 57.58,
+      "last3": 55.69,
+      "clock_first3": 1620,
+      "clock_last3": 1515
+    },
+    {
+      "label": "continuous_speed",
+      "completed": false,
+      "duration": 46.29,
+      "start": 64,
+      "peak": 84,
+      "requests": 7,
+      "tokens": 2688,
+      "decode": 61.4,
+      "active": 58.49,
+      "delivered": 58.07,
+      "first3": 62.15,
+      "last3": 60.76,
+      "clock_first3": 1605.0,
+      "clock_last3": 1560
+    },
+    {
+      "label": "paced_balanced",
+      "completed": true,
+      "duration": 300.01,
+      "start": 63,
+      "peak": 81,
+      "requests": 15,
+      "tokens": 5760,
+      "decode": 56.41,
+      "active": 52.11,
+      "delivered": 19.2,
+      "first3": 56.96,
+      "last3": 56.02,
+      "clock_first3": 1560,
+      "clock_last3": 1530
+    }
+  ],
+  "ab": {
+    "control": {
+      "status": "complete",
+      "decode": 53.99,
+      "active": 47.05,
+      "start": 67,
+      "peak": 81,
+      "tokens": 1280,
+      "tasks": {
+        "debug": 52.37,
+        "sql": 59.23,
+        "writing": 48.55,
+        "planning": 51.9,
+        "summary": 55.9,
+        "js": 53.79,
+        "explanation": 54.54,
+        "format": 57.08
+      }
+    },
+    "balanced": {
+      "status": "complete",
+      "decode": 58.95,
+      "active": 50.76,
+      "start": 67,
+      "peak": 80,
+      "tokens": 1280,
+      "tasks": {
+        "debug": 55.62,
+        "sql": 64.29,
+        "writing": 52.6,
+        "planning": 58.26,
+        "summary": 61.6,
+        "js": 57.31,
+        "explanation": 61.18,
+        "format": 62.63
+      }
+    }
+  }
+}

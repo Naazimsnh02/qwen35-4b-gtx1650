@@ -1,0 +1,5 @@
+models/
+tools/
+__pycache__/
+*.part
+*.log

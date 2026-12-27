@@ -1,0 +1,2 @@
+cols=1 rows=9216 max_abs=3.60996819e-06 relative_l2=1.0028865e-07
+cols=2 rows=9216 max_abs=3.97873191e-06 relative_l2=1.04264929e-07

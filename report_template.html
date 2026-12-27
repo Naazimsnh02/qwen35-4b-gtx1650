@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Qwen3.5 4B / GTX 1650 measurements</title>
+<style>
+body{margin:0;background:#f3f5f4;color:#122c31;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;padding:5vw;margin:auto}h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.055em;line-height:1.07;margin:10px 0 20px}h2{margin:2em 0 .5em;letter-spacing:-.03em}p{max-width:78ch;color:#43575a}small{font-weight:700;letter-spacing:.13em;color:#146b64}section{padding:20px;background:white;border:1px solid #d2dddd;border-radius:12px;overflow:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:10px;border-bottom:1px solid #dce6e5}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#486062}tr:last-child td{border:none}tr.focus{background:#e1f5ef}b{color:#087366}button{background:white;color:#183438;border:1px solid #98b2ae;border-radius:30px;padding:9px 14px;margin:4px;cursor:pointer;font:inherit}button[aria-pressed=true]{color:white;background:#12453f}svg{min-width:540px;width:100%;font:13px system-ui;display:block}#reading{font-variant-numeric:tabular-nums;font-size:14px;min-height:26px}input{width:97%;accent-color:#11776c}#pair{margin-top:1em}strong{color:#963d1d}
+</style><main><small>LOCAL INFERENCE &nbsp; / &nbsp; 27 DEC 2026</small>
+<h1>Qwen3.5 4B on a 4 GB GTX 1650</h1>
+<p>One Windows laptop, one user, 4,096 tokens of context. Reasoning and prompt reuse were disabled. Model loading and warmup are excluded.</p>
+<h2>How long did the speed last?</h2><div id=tabs></div><section>
+<div id=note></div><svg viewBox="0 0 840 245" id=graph role=img aria-label="GPU temperature over five minutes"></svg>
+<input type=range id=cursor aria-label="Sample time" min=0 value=0><div id=reading></div>
+</section>
+<section><table><thead><tr><th>Workload</th><th>Seconds</th><th>Replies</th><th>Decode t/s</th><th>Active t/s</th><th>Delivered t/s</th></tr></thead><tbody id=thermal></tbody></table></section>
+<p>Decode measures generation only. Active includes prompt processing and local HTTP overhead. Delivered counts completed output tokens across the full test window, including idle time and any interrupted request. Each test targets five minutes. Temperatures are sampled twice per second.</p>
+<h2>Does the kernel help on new prompts?</h2><section><table><thead><tr><th>Task</th><th>Control t/s</th><th>Balanced t/s</th><th>Change</th></tr></thead><tbody id=ab></tbody></table></section><p>Same binary and weights. Eight additional prompts capped at 160 tokens. Rates are pooled over generated tokens after the first. The output can differ between configurations. These short runs measure throughput, not completion quality.</p><h2>What changed in the answers?</h2>
+<section><table><thead><tr><th>Configuration</th><th>ARC /60</th><th>Math /40</th><th>Python /30</th><th>JSON /20</th><th>Lookup /10</th><th>Total /160</th></tr></thead><tbody id=quality></tbody></table>
+<div id=pair></div></section>
+<p>Original uses the released Q4_K_M model. Balanced and Speed use different four-bit weight mixes with multi-token prediction. Control uses the same build, weights and settings as Balanced with the custom kernel disabled. The questions include sampled public test items and generated checks. These scores apply to this direct-answer setup only.</p></main>
+<script>
+const D=/*DATA*/,get=id=>document.getElementById(id),names={balanced:"Balanced",control:"Control",speed:"Speed",original:"Original"};
+function row(id,items,focus){let tr=get(id).insertRow();if(focus)tr.className="focus";for(const v of items)tr.insertCell().textContent=v}
+if(D.ab.control && D.ab.balanced){
+ let a=D.ab.control,b=D.ab.balanced;
+ for(const k of Object.keys(a.tasks))if(k in b.tasks)row("ab",[k,a.tasks[k],b.tasks[k],(100*(b.tasks[k]/a.tasks[k]-1)).toFixed(1)+"%"]);
+ row("ab",["Pooled",a.decode,b.decode,(100*(b.decode/a.decode-1)).toFixed(1)+"%"],true)}
+for(const [key,v] of Object.entries(D.counts))row("quality",[names[key],v.arc,v.gsm,v.python,v.json,v.lookup,v.total],key==="balanced");
+for(const [key,v] of Object.entries(D.paired)){
+ let [a,b]=key.split("-to-");get("pair").innerHTML+="<p><b>"+names[b]+" vs "+names[a]+"</b> &nbsp; "+v.wins.length+" gained, "+v.losses.length+" lost, "+v.same_text+" identical responses.</p>"}
+function label(t){return t.label.split("_").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")}
+function show(t,i){
+ [...get("tabs").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ get("note").innerHTML=(t.completed?"<b>Completed</b>":"<strong>Stopped at the 84°C cutoff</strong>")+" after "+t.duration+" s &nbsp; · &nbsp; "+t.tokens+" completed tokens &nbsp; · &nbsp; "+t.start+"°C start / "+t.peak+"°C peak";
+ const X=s=>55+s*2.5,Y=c=>210-4.7*(c-45);
+ let g="";
+ for(let c of [50,60,70,80,84])g+='<path stroke="'+(c===84?"#c3542f":"#dae2e0")+'" d="M55 '+Y(c)+'H805"/><text x="4" y="'+(Y(c)+4)+'">'+c+'°C</text>';
+ for(let s=0;s<=300;s+=60)g+='<text x="'+X(s)+'" y="231" text-anchor="middle">'+s+'s</text>';
+ g+='<polyline stroke="#087366" stroke-width="2.4" fill="none" points="'+t.points.map(([s,c])=>X(s)+","+Y(c)).join(" ")+'"/><circle id=dot r="5" fill="#c3542f"/>';
+ get("graph").innerHTML=g;
+ let r=get("cursor");r.max=t.points.length-1;r.value=r.max;r.oninput=()=>{let [s,c,m]=t.points[r.value],a=t.rates.find(([l,h])=>l<=s&&s<=h);get("dot").setAttribute("cx",X(s));get("dot").setAttribute("cy",Y(c));get("reading").textContent=s+" s   ·   "+c+"°C   ·   "+m+" MHz   ·   "+(a?"Response average "+a[2]+" t/s":"Outside a completed response")};r.oninput()
+}
+D.thermal.forEach((t,i)=>{let b=document.createElement("button");b.textContent=label(t);b.onclick=()=>show(t,i);get("tabs").appendChild(b);row("thermal",[label(t),t.duration,t.requests,t.decode,t.active,t.delivered],false)});show(D.thermal[0],0)
+</script></html>

@@ -1,0 +1,121 @@
+{
+  "variant": "balanced",
+  "mode": "5",
+  "cmd": [
+    "tools/sm75/llama-server.exe",
+    "-m",
+    "models/Qwen3.5-4B-balanced.gguf",
+    "--port",
+    "61118",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "-c",
+    "4096",
+    "--reasoning",
+    "off",
+    "--no-webui",
+    "-ub",
+    "64",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1"
+  ],
+  "rows": [
+    {
+      "start": 3.3896968999761157,
+      "end": 6.7388029000139795,
+      "n": 160,
+      "ms": 2858.437,
+      "pp": 53,
+      "cache": 0,
+      "text": "Here is a concrete, step-by-step debugging plan designed for a junior engineer. It moves from simple observation to deep analysis, ensuring you don't miss the obvious while catching the subtle.\n\n---\n\n# \ud83d\ude80 Debugging Plan: Memory Leak in Python Service\n\n## Phase 1: Reproduce the Issue (The \"Smoking Gun\")\nBefore analyzing logs, you must confirm the behavior is consistent and isolatable.\n\n### 1. The Reproducible Test\nDo not rely on production traffic. Create a local script that mimics the service's workload.\n\n*   **Action**: Write a script that runs the service's core logic in a loop (e.g., 10,000 iterations) or simulate a specific event that happens \"after a few hours",
+      "finish": "length",
+      "task": "debug"
+    },
+    {
+      "start": 6.7402601999929175,
+      "end": 9.698704599984922,
+      "n": 160,
+      "ms": 2473.165,
+      "pp": 56,
+      "cache": 0,
+      "text": "Here is the SQL query to find the three best-selling items each month by quantity in SQLite, followed by an explanation and a test case.\n\n### SQL Query\n\n```sql\nWITH monthly_sales AS (\n    SELECT \n        strftime('%Y-%m', purchased_at) AS month,\n        item_id,\n        SUM(qty) AS total_qty\n    FROM sales\n    GROUP BY month, item_id\n),\nranked_items AS (\n    SELECT \n        month,\n        item_id,\n        total_qty,\n        ROW_NUMBER() OVER (\n            PARTITION BY month \n            ORDER BY total_qty DESC\n        ) AS rn\n    FROM monthly_sales\n)\nSELECT \n    month,\n    item_id,\n    total_qty\nFROM ranked_items",
+      "finish": "length",
+      "task": "sql"
+    },
+    {
+      "start": 9.700273900001775,
+      "end": 13.071025100012776,
+      "n": 160,
+      "ms": 3022.62,
+      "pp": 44,
+      "cache": 0,
+      "text": "The river flowed like a silver ribbon, winding through the sleepy town of Oakhaven. But today, the ribbon carried something unusual: a tiny, glowing lighthouse made of driftwood and sea glass. It bobbed gently on the current, its lantern room spinning slowly with a soft *whirrr*.\n\n\"Hello there,\" whispered a small otter named Oliver, paddling up to the floating tower. \"You're the first light I've seen in ages.\"\n\nThe lighthouse tilted slightly, its voice sounding like wind chimes in a breeze. \"Greetings, Oliver! I am Lumina. I was built by a kind old fisherman who said I would guide lost ships home. But the ocean was too far away. Now, the river is my path.\"\n\nOliver's",
+      "finish": "length",
+      "task": "writing"
+    },
+    {
+      "start": 13.07254699995974,
+      "end": 16.148504899989348,
+      "n": 160,
+      "ms": 2729.095,
+      "pp": 44,
+      "cache": 0,
+      "text": "# Training Session Plan: Git for First-Time Open Source Contributors\n**Duration:** 90 Minutes\n**Target Audience:** Beginners with basic computer literacy but no prior Git experience.\n**Goal:** By the end of this session, participants will be able to clone a repository, make changes, commit them, push them to a remote server, and resolve basic merge conflicts.\n\n---\n\n## \ud83d\udccb Pre-Session Checklist\nBefore starting the session, ensure the following are prepared:\n- [ ] **Environment:** All participants have a local development environment set up (VS Code, Vim, or a text editor).\n- [ ] **Accounts:** Everyone has a GitHub, GitLab, or Bitbucket account created.\n- [ ] **Demo Repo:** A simple, public repository ready",
+      "finish": "length",
+      "task": "planning"
+    },
+    {
+      "start": 16.15017410001019,
+      "end": 19.456768599979114,
+      "n": 160,
+      "ms": 2581.297,
+      "pp": 100,
+      "cache": 0,
+      "text": "# Project Retrospective: Feedback Portal Text Field Requirement\n\n### **Timeline of Events**\n*   **Monday:** The feedback portal was opened to 50 participants.\n*   **Tuesday:** 12 empty tickets appeared in the system.\n*   **Wednesday:** Mira identified an optional text field within the mobile form.\n*   **Thursday:** Jo implemented a change to make that text field required on the server side.\n*   **Friday:** 20 additional people joined the portal; no new empty tickets appeared.\n\n### **Root Cause**\nThe root cause of the empty tickets was a **logic gap between the mobile form's UI definition and the server-side validation rules**. Specifically, the mobile form defined the text field as optional, but the server-side validation",
+      "finish": "length",
+      "task": "summary"
+    },
+    {
+      "start": 19.458287099958397,
+      "end": 22.597760099975858,
+      "n": 160,
+      "ms": 2774.373,
+      "pp": 41,
+      "cache": 0,
+      "text": "Here is a robust implementation of a debounced function in JavaScript that meets all your requirements: cancellation, context preservation, argument forwarding, and support for trailing calls.\n\n### The Implementation\n\n```javascript\n/**\n * Creates a debounced function with optional trailing execution.\n * \n * @param {Function} func - The function to debounce.\n * @param {number} wait - The number of milliseconds to wait before executing the function.\n * @param {boolean} trailing - If true, the function will be executed after the wait period ends, even if the function is called again during that period.\n * @returns {Function} A debounced function.\n */\nfunction debounce(func, wait, trailing = false) {\n  let timeoutId = null;\n  let",
+      "finish": "length",
+      "task": "js"
+    },
+    {
+      "start": 22.59937999997055,
+      "end": 25.594230099988636,
+      "n": 160,
+      "ms": 2598.813,
+      "pp": 45,
+      "cache": 0,
+      "text": "Hello! It is a very common confusion, and your friend is not alone. The main difference lies in what the numbers represent: **Probability** is a ratio of the event to the *total* possibilities, while **Odds** is a ratio of the event to the *non-event*.\n\nLet's break this down using a simple bag of marbles.\n\n### The Setup\nImagine a bag containing:\n*   **3 Red Marbles** (Success)\n*   **2 Green Marbles** (Failure)\n*   **Total Marbles**: $3 + 2 = 5$\n\n---\n\n### 1. Understanding Probability ($P$)\nProbability answers the question: *\"What is the chance of picking a red marble?\"*\n\nIt is calculated as",
+      "finish": "length",
+      "task": "explanation"
+    },
+    {
+      "start": 25.595738900010474,
+      "end": 28.61862809996819,
+      "n": 160,
+      "ms": 2538.659,
+      "pp": 53,
+      "cache": 0,
+      "text": "[\n  {\n    \"id\": 1,\n    \"title\": \"The Silent Clock\",\n    \"author\": \"Elena Vance\",\n    \"year\": 2018,\n    \"available\": true\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Whispers in the Code\",\n    \"author\": \"Marcus Thorne\",\n    \"year\": 2021,\n    \"available\": false\n  },\n  {\n    \"id\": 3,\n    \"title\": \"The Last Lighthouse\",\n    \"author\": \"Sarah Jenkins\",\n    \"year\": 2015,\n    \"available\": true\n  },\n  {\n",
+      "finish": "length",
+      "task": "format"
+    }
+  ],
+  "status": "complete",
+  "begin": 3.3876287000020966,
+  "stop": 28.621650999994017
+}

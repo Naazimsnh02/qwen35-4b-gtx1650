@@ -1,0 +1,112 @@
+{
+  "variant": "speed",
+  "mode": "5",
+  "cmd": [
+    "tools/sm75/llama-server.exe",
+    "-m",
+    "models/Qwen3.5-4B-head4.gguf",
+    "--port",
+    "60979",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "-c",
+    "4096",
+    "--reasoning",
+    "off",
+    "--no-webui",
+    "-ub",
+    "64",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1"
+  ],
+  "rows": [
+    {
+      "start": 5.263615200005006,
+      "end": 11.772186700021848,
+      "n": 384,
+      "ms": 6165.026,
+      "pp": 41,
+      "cache": 0,
+      "text": "Have you ever looked up and wondered why the sky looks like a giant, fluffy blue blanket? The answer is a tiny bit of magic called **scattering**.\n\nImagine the sun is a giant flashlight shining through the air. The air isn't empty; it's filled with tiny particles like dust and gas molecules. When sunlight hits these particles, something interesting happens. Sunlight is actually made of many colors, just like a rainbow! Red, orange, yellow, green, blue, and violet are all mixed together.\n\nHere is the trick: Blue light is smaller and wiggly than red light. Because of this, blue light bounces off the tiny air particles in every direction, like a ball hitting a wall. When you look up, your eyes catch all that bouncing blue light, so the sky looks blue.\n\nRed light, on the other hand, is bigger and doesn't bounce around as much. It usually goes straight through the air. That's why the sun looks yellow or white during the day\u2014it's a mix of all the colors, but the blue ones are hiding in the sky!\n\n### Try This Experiment: The Blue Sky at Home\n\nYou can make your own mini-sky right now!\n\n1.  Fill a clear glass jar or bottle with water.\n2.  Add a tiny pinch of milk (or even some powdered milk) and shake it well until it looks cloudy.\n3.  Shine a flashlight through the side of the jar.\n\nLook at the beam of light! You will see the light turn blue on the sides and reddish-orange in the middle. The milk particles act like the air molecules, scattering the blue light just like the real sky does.\n\n### Why Sunsets Are Red\n\nNow, why does the sky turn orange and red at sunset? It's all about the angle.\n\nWhen the sun is high in the sky",
+      "finish": "length",
+      "task": 0
+    },
+    {
+      "start": 11.773675300006289,
+      "end": 17.89733420003904,
+      "n": 384,
+      "ms": 5809.444,
+      "pp": 36,
+      "cache": 0,
+      "text": "Here is a complete implementation of an LRU (Least Recently Used) Cache in Python, including the `LRUCache` class, a `validate_capacity` helper function, and a comprehensive set of unit tests using the `unittest` framework.\n\n### Implementation Details\n\n1.  **Data Structures**: We use a standard Python dictionary for O(1) lookups and a doubly-linked list (simulated using `collections.OrderedDict` for simplicity and readability, though a manual linked list is more performant in strict memory-constrained environments).\n2.  **Capacity Validation**: The `validate_capacity` function ensures the requested size is positive and not excessively large (e.g., > 100,000) to prevent DoS attacks.\n3.  **Logic**:\n    *   `get(key)`: Checks if the key exists. If it does, it moves it to the end (most recently used). If not, returns `None`.\n    *   `put(key, value)`: Adds the item. If the cache is full, it removes the least recently used item (the first item in the OrderedDict).\n\n### Python Code\n\n```python\nimport collections\nimport unittest\n\nclass LRUCache:\n    \"\"\"\n    A Least Recently Used (LRU) Cache implementation.\n    \n    Attributes:\n        capacity (int): The maximum number of items the cache can hold.\n        cache (dict): Stores key-value pairs.\n        order (collections.OrderedDict): Maintains insertion order (simulating LRU).\n    \"\"\"\n    \n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU Cache.\n        \n        Args:\n            capacity (int): The maximum number of unique items the cache can store.\n            \n        Raises:\n            ValueError: If capacity is invalid.\n",
+      "finish": "length",
+      "task": 1
+    },
+    {
+      "start": 17.89883700001519,
+      "end": 24.75943840004038,
+      "n": 384,
+      "ms": 6514.092,
+      "pp": 39,
+      "cache": 0,
+      "text": "The heat in the Sahara was a physical weight, pressing down on Elias's shoulders like a heavy, wet blanket. His radio, a battered, oil-stained box strapped to his chest, hummed with the static of a thousand dead frequencies. For three days, he had been alone, his water ration dwindling to the last few drops in his canteen, his skin tight and cracked like dried parchment. The sun beat down with merciless fury, turning the dunes into a shimmering mirage that danced just beyond his horizon.\n\nThen, the static cleared.\n\nIt wasn't the usual crackle of interference or the distant wail of a passing plane. This was a voice, clear as crystal, cutting through the silence of the void. \"Elias,\" the voice said, its tone calm yet urgent. \"You are listening to the end of the world.\"\n\nElias froze, his hand instinctively reaching for the emergency flare gun at his belt. \"Who is this?\" he shouted, his voice cracking under the strain. \"How do you know my name?\"\n\n\"I am from the year 2147,\" the voice replied. \"I am the last human voice remaining on this planet. The oceans have risen, the cities are dust, and the sun is dying. You are the final witness to the age of steam and gasoline.\"\n\nElias stumbled back, his boots sinking into the soft sand. The absurdity of the message hit him like a physical blow. He looked at the barren landscape, the endless sea of yellow sand, and suddenly, he understood. The voice wasn't lying; it was a recording, a desperate transmission from a future where humanity had finally succumbed to its own hubris.\n\n\"Why are you telling me this?\" Elias asked, tears of sweat mixing with the dust on his face. \"I have no one to tell.\"\n\n\"",
+      "finish": "length",
+      "task": 2
+    },
+    {
+      "start": 24.7610546000069,
+      "end": 31.37698060000548,
+      "n": 384,
+      "ms": 6268.334,
+      "pp": 41,
+      "cache": 0,
+      "text": "Have you ever looked up and wondered why the sky looks like a giant, fluffy blue blanket? The answer is a tiny bit of magic called **scattering**.\n\nImagine the sun is a giant flashlight shining through the air. The air isn't empty; it's filled with tiny particles like dust and gas molecules. When sunlight hits these particles, something interesting happens. Sunlight is actually made of many colors, just like a rainbow! Red, orange, yellow, green, blue, and violet are all mixed together.\n\nHere is the trick: Blue light is smaller and wiggly than red light. Because of this, blue light bounces off the tiny air particles in every direction, like a ball hitting a wall. When you look up, your eyes catch all that bouncing blue light, so the sky looks blue.\n\nRed light, on the other hand, is bigger and doesn't bounce around as much. It usually goes straight through the air. That's why the sun looks yellow or white during the day\u2014it's a mix of all the colors, but the blue ones are hiding in the sky!\n\n### Try This Experiment: The Blue Sky at Home\n\nYou can make your own mini-sky right now!\n\n1.  Fill a clear glass jar or bottle with water.\n2.  Add a tiny pinch of milk (or even some powdered milk) and shake it well until it looks cloudy.\n3.  Shine a flashlight through the side of the jar.\n\nLook at the beam of light! You will see the light turn blue on the sides and reddish-orange in the middle. The milk particles act like the air molecules, scattering the blue light just like the real sky does.\n\n### Why Sunsets Are Red\n\nNow, why does the sky turn orange and red at sunset? It's all about the angle.\n\nWhen the sun is high in the sky",
+      "finish": "length",
+      "task": 0
+    },
+    {
+      "start": 31.37850300001446,
+      "end": 37.58101830002852,
+      "n": 384,
+      "ms": 5922.234,
+      "pp": 36,
+      "cache": 0,
+      "text": "Here is a complete implementation of an LRU (Least Recently Used) Cache in Python, including the `LRUCache` class, a `validate_capacity` helper function, and a comprehensive set of unit tests using the `unittest` framework.\n\n### Implementation Details\n\n1.  **Data Structures**: We use a standard Python dictionary for O(1) lookups and a doubly-linked list (simulated using `collections.OrderedDict` for simplicity and readability, though a manual linked list is more performant in strict memory-constrained environments).\n2.  **Capacity Validation**: The `validate_capacity` function ensures the requested size is positive and not excessively large (e.g., > 100,000) to prevent DoS attacks.\n3.  **Logic**:\n    *   `get(key)`: Checks if the key exists. If it does, it moves it to the end (most recently used). If not, returns `None`.\n    *   `put(key, value)`: Adds the item. If the cache is full, it removes the least recently used item (the first item in the OrderedDict).\n\n### Python Code\n\n```python\nimport collections\nimport unittest\n\nclass LRUCache:\n    \"\"\"\n    A Least Recently Used (LRU) Cache implementation.\n    \n    Attributes:\n        capacity (int): The maximum number of items the cache can hold.\n        cache (dict): Stores key-value pairs.\n        order (collections.OrderedDict): Maintains insertion order (simulating LRU).\n    \"\"\"\n    \n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU Cache.\n        \n        Args:\n            capacity (int): The maximum number of unique items the cache can store.\n            \n        Raises:\n            ValueError: If capacity is invalid.\n",
+      "finish": "length",
+      "task": 1
+    },
+    {
+      "start": 37.58263090002583,
+      "end": 44.53065410000272,
+      "n": 384,
+      "ms": 6621.046,
+      "pp": 39,
+      "cache": 0,
+      "text": "The heat in the Sahara was a physical weight, pressing down on Elias's shoulders like a heavy, wet blanket. His radio, a battered, oil-stained box strapped to his chest, hummed with the static of a thousand dead frequencies. For three days, he had been alone, his water ration dwindling to the last few drops in his canteen, his skin tight and cracked like dried parchment. The sun beat down with merciless fury, turning the dunes into a shimmering mirage that danced just beyond his horizon.\n\nThen, the static cleared.\n\nIt wasn't the usual crackle of interference or the distant wail of a passing plane. This was a voice, clear as crystal, cutting through the silence of the void. \"Elias,\" the voice said, its tone calm yet urgent. \"You are listening to the end of the world.\"\n\nElias froze, his hand instinctively reaching for the emergency flare gun at his belt. \"Who is this?\" he shouted, his voice cracking under the strain. \"How do you know my name?\"\n\n\"I am from the year 2147,\" the voice replied. \"I am the last human voice remaining on this planet. The oceans have risen, the cities are dust, and the sun is dying. You are the final witness to the age of steam and gasoline.\"\n\nElias stumbled back, his boots sinking into the soft sand. The absurdity of the message hit him like a physical blow. He looked at the barren landscape, the endless sea of yellow sand, and suddenly, he understood. The voice wasn't lying; it was a recording, a desperate transmission from a future where humanity had finally succumbed to its own hubris.\n\n\"Why are you telling me this?\" Elias asked, tears of sweat mixing with the dust on his face. \"I have no one to tell.\"\n\n\"",
+      "finish": "length",
+      "task": 2
+    },
+    {
+      "start": 44.53230230003828,
+      "end": 51.228709700051695,
+      "n": 384,
+      "ms": 6366.032,
+      "pp": 41,
+      "cache": 0,
+      "text": "Have you ever looked up and wondered why the sky looks like a giant, fluffy blue blanket? The answer is a tiny bit of magic called **scattering**.\n\nImagine the sun is a giant flashlight shining through the air. The air isn't empty; it's filled with tiny particles like dust and gas molecules. When sunlight hits these particles, something interesting happens. Sunlight is actually made of many colors, just like a rainbow! Red, orange, yellow, green, blue, and violet are all mixed together.\n\nHere is the trick: Blue light is smaller and wiggly than red light. Because of this, blue light bounces off the tiny air particles in every direction, like a ball hitting a wall. When you look up, your eyes catch all that bouncing blue light, so the sky looks blue.\n\nRed light, on the other hand, is bigger and doesn't bounce around as much. It usually goes straight through the air. That's why the sun looks yellow or white during the day\u2014it's a mix of all the colors, but the blue ones are hiding in the sky!\n\n### Try This Experiment: The Blue Sky at Home\n\nYou can make your own mini-sky right now!\n\n1.  Fill a clear glass jar or bottle with water.\n2.  Add a tiny pinch of milk (or even some powdered milk) and shake it well until it looks cloudy.\n3.  Shine a flashlight through the side of the jar.\n\nLook at the beam of light! You will see the light turn blue on the sides and reddish-orange in the middle. The milk particles act like the air molecules, scattering the blue light just like the real sky does.\n\n### Why Sunsets Are Red\n\nNow, why does the sky turn orange and red at sunset? It's all about the angle.\n\nWhen the sun is high in the sky",
+      "finish": "length",
+      "task": 0
+    }
+  ],
+  "status": "cutoff",
+  "begin": 5.2623295999947,
+  "target": 300,
+  "period": 0,
+  "stop": 51.54867650003871
+}
